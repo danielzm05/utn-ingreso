@@ -8,8 +8,6 @@ export default async function Page() {
   .from('ejercicio')
   .select('*')
 
-  console.log(exercises)
-  console.log(error)
 
   if (error) return <p>Error al cargar especialidades</p>
 
