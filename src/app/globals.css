@@ -45,9 +45,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0d14;
+    --background: #141E22;
     --foreground: #ffffffde;
-    --card: #0a0d14;
+    --card: #202E36;
     --card-foreground: #fafafa;
     --popover: #0a0d14;
     --popover-foreground: #fafafa;
