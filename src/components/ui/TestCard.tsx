@@ -1,6 +1,7 @@
+'use client';
 import { Check } from "lucide-react";
+import { usePathname } from "next/dist/client/components/navigation";
 import Link from "next/link";
-
 interface TestCardProps {
   id: number;
   fecha: string;
@@ -14,8 +15,10 @@ interface TestCardProps {
 }
 
 export function TestCard({ id, fecha, nombre, mes, tema, descripcion, cantEx, exDone, color }: TestCardProps) {
+  const pathname = usePathname();
+
   return (
-    <Link href={`/examenes/${id}`}>
+    <Link href={`${pathname}/${id}`}>
       <article className="h-32 flex flex-col py-5 bg-card rounded-xl cursor-pointer hover:bg-hover transition duration-300 ease-in-out">
         <div className="flex gap-4 items-center">
           <div className="min-w-1 h-4 rounded-r-sm" style={{ background: color }}></div>
