@@ -5,18 +5,17 @@ import { usePathname } from "next/dist/client/components/navigation";
 import { MarkdownViewer } from '../shared/MarkdownViewer';
 
 interface ExerciseTestCardProps {
-  id_ejercicio: number;
   numero: number;
   consigna: string;
   hecho: boolean;
 }
 
-export default function ExerciseTestCard({ id_ejercicio, numero, consigna, hecho }: ExerciseTestCardProps) {
+export default function ExerciseTestCard({ numero, consigna, hecho }: ExerciseTestCardProps) {
   
   const pathname = usePathname();
   
   return (
-    <Link href={`${pathname}/${id_ejercicio}`}>
+    <Link href={`${pathname}/${numero}`}>
       <article className="flex flex-wrap md:flex-nowrap items-center gap-2 min-h-16 overflow-hidden border-t border-border1 py-3 px-3 cursor-pointer hover:bg-hover transition duration-300 ease-in-out">
         <span className="flex gap-1 items-center">
           {hecho && (

@@ -8,7 +8,6 @@ import ExerciseTestCard from "@/components/ui/ExerciseTestCard";
 export default function Page() {
   const { id } = useParams();
   const [test, setTest] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -23,14 +22,11 @@ export default function Page() {
 
       if (error) setError(error.message);
       else setTest(data);
-
-      setLoading(false);
     }
 
     if (id) fetchTest();
   }, [id]);
 
-  if (loading) return <p>Cargando examen...</p>;
   if (error) return <p>Error al cargar examen</p>;
   if (!test) return null;
 

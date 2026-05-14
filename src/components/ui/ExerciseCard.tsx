@@ -10,14 +10,15 @@ interface ExerciseCardProps {
   mes: string;
   examen: string;
   consigna: string;
+  numero: string;
   img?: string;
   categorias?: { tema: { id_tema: number; nombre: string } }[];
   hecho?: boolean;
 }
 
-export function ExerciseCard({ id, id_examen, tema, fecha, mes, examen, consigna, img, categorias = [], hecho }: ExerciseCardProps) {
+export function ExerciseCard({ id, id_examen, tema, fecha, mes, examen, consigna, numero, img, categorias = [], hecho }: ExerciseCardProps) {
   return (
-    <Link href={`/examenes/${id_examen}/ejercicio/${id}`}>
+    <Link href={`/examenes/${id_examen}/${numero}`}>
       <article className="w-full h-28 sm:h-32 flex justify-between p-3 gap-3 bg-card rounded-xl cursor-pointer hover:bg-hover transition duration-300 ease-in-out">
         {img ? <img className="rounded bg-white aspect-square w-28 h-full object-contain" src={img} alt={consigna} /> : null}
 
