@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { MarkdownViewer } from "@/components/shared/MarkdownViewer";
+import Image from "next/image";
 
 interface ExerciseCardProps {
   id: number;
@@ -19,8 +20,19 @@ interface ExerciseCardProps {
 export function ExerciseCard({ id, id_examen, tema, fecha, mes, examen, consigna, numero, img, categorias = [], hecho }: ExerciseCardProps) {
   return (
     <Link href={`/examenes/${id_examen}/${numero}`}>
-      <article className="w-full h-28 sm:h-32 flex justify-between p-3 gap-3 bg-card rounded-xl cursor-pointer hover:bg-hover transition duration-300 ease-in-out">
-        {img ? <img className="rounded bg-white aspect-square w-28 h-full object-contain" src={img} alt={consigna} /> : null}
+      <article className="w-full h-28 sm:h-32 flex justify-between p-3 gap-3 bg-card rounded-lg cursor-pointer hover:bg-hover transition duration-300 ease-in-out">
+      
+        {img && (
+          <div className="relative rounded-lg w-30 bg-white">
+            <Image
+              src={img}
+              alt={`Imagen del ejercicio ${id}`}
+              fill
+              className="object-contain rounded-lg"
+            />
+          </div>
+        )}
+
 
         <section className="w-full flex flex-col gap-1 items-start justify-start">
           <header className="flex items-center gap-2">
