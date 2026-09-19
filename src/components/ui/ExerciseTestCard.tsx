@@ -16,14 +16,14 @@ export default function ExerciseTestCard({ numero, consigna, hecho }: ExerciseTe
   
   return (
     <Link href={`${pathname}/${numero}`}>
-      <article className="flex flex-wrap md:flex-nowrap items-center gap-2 min-h-16 overflow-hidden border-t border-border1 py-3 px-3 cursor-pointer hover:bg-hover transition duration-300 ease-in-out">
+      <article className="flex flex-col flex-wrap md:flex-nowrap gap-2 min-h-16 overflow-hidden border-t border-border py-5 px-3 cursor-pointer hover:bg-white/2 transition duration-300 ease-in-out">
         <span className="flex gap-1 items-center">
-          {hecho && (
+          <span className="text-sm font-medium text-text1 text-nowrap">Ejercicio {numero} </span>
+          {true && (
             <span className="bg-primary text-background rounded-full grid place-content-center h-3 w-3">
               <Check size={10} strokeWidth={3} />
             </span>
           )}
-          <span className="text-sm font-medium text-text1 text-nowrap">Ejercicio {numero} </span>
         </span>
         
         <div className="text-gray-500 text-sm overflow-hidden text-ellipsis h-full w-full"><MarkdownViewer content={consigna} /></div>
