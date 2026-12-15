@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MarkdownViewer } from "@/components/shared/MarkdownViewer";
 import { createClient } from "../../../../../lib/supabase/client";
-import { useParams } from "next/dist/client/components/navigation";
+import { useParams } from "next/navigation";
 import Image from "next/image";
 
 

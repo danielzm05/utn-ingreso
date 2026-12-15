@@ -6,8 +6,7 @@ export default async function Page() {
 
   const { data: exercises, error } = await supabase
   .from('ejercicio')
-  .select('*')
-
+  .select('*, examen(*, examen_categoria(*))')
 
   if (error) return <p>Error al cargar especialidades</p>
 
